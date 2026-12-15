@@ -104,6 +104,14 @@ export function formatModName(modAcronym: string) {
             return "Muted";
         case ModAcronym.NoScope:
             return "No Scope";
+        case ModAcronym.Alternate:
+            return "Alternate";
+        case ModAcronym.Cover:
+            return "Cover";
+        case ModAcronym.SingleTap:
+            return "Single Tap";
+        case ModAcronym.Swap:
+            return "Swap";
     }
 }
 

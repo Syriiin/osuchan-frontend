@@ -73,6 +73,10 @@ export enum ModAcronym {
     Traceable = "TC",
     Muted = "MU",
     NoScope = "NS",
+    Alternate = "AL",
+    Cover = "CO",
+    SingleTap = "SG",
+    Swap = "SW",
 }
 
 export enum Gamemode {
