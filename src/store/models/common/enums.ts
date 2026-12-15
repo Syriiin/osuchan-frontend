@@ -34,49 +34,59 @@ export enum BitMods {
 }
 
 export enum ModAcronym {
-    NoFail = "NF",
+    // DifficultyReduction
+    Daycore = "DC",
     Easy = "EZ",
-    TouchDevice = "TD",
+    HalfTime = "HT",
+    NoFail = "NF",
+
+    // DifficultyIncrease
+    AccuracyChallenge = "AC",
+    Blinds = "BL",
+    Cover = "CO",
+    DoubleTime = "DT",
+    FadeIn = "FI",
+    Flashlight = "FL",
     Hidden = "HD",
     HardRock = "HR",
-    SuddenDeath = "SD",
-    DoubleTime = "DT",
-    Relax = "RX",
-    HalfTime = "HT",
     Nightcore = "NC",
-    Flashlight = "FL",
-    Autoplay = "AT",
-    SpunOut = "SO",
-    Autopilot = "AP",
     Perfect = "PF",
+    SuddenDeath = "SD",
+    Traceable = "TC",
+
+    // Conversion
+    Key1 = "1K",
+    Key2 = "2K",
+    Key3 = "3K",
     Key4 = "4K",
     Key5 = "5K",
     Key6 = "6K",
     Key7 = "7K",
     Key8 = "8K",
-    FadeIn = "FI",
-    Random = "RD",
-    Cinema = "CN",
-    TargetPractice = "TP",
     Key9 = "9K",
-    KeyCoop = "COOP",
-    Key1 = "1K",
-    Key2 = "2K",
-    Key3 = "3K",
-    ScoreV2 = "SV2",
-    Mirror = "MR",
-    Classic = "CL",
-    // lazer mods
-    Blinds = "BL",
-    AccuracyChallenge = "AC",
-    Daycore = "DC",
-    Traceable = "TC",
-    Muted = "MU",
-    NoScope = "NS",
     Alternate = "AL",
-    Cover = "CO",
+    Classic = "CL",
+    Key10 = "10K",
+    Mirror = "MR",
+    Random = "RD",
     SingleTap = "SG",
     Swap = "SW",
+    TargetPractice = "TP",
+
+    // Automation
+    Autopilot = "AP",
+    Autoplay = "AT",
+    Cinema = "CN",
+    Relax = "RX",
+    SpunOut = "SO",
+
+    // Fun
+    Muted = "MU",
+    NoScope = "NS",
+
+    // System
+    ScoreV2 = "SV2",
+    TouchDevice = "TD",
 }
 
 export enum Gamemode {

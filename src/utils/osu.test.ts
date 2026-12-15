@@ -67,7 +67,25 @@ describe("modsJsonFromModAcronyms", () => {
 
 describe("modAcronymsFromJsonMods", () => {
     test("converts mods JSON to sorted acronyms", () => {
-        expect(modAcronymsFromJsonMods({ DT: {}, HD: {} })).toEqual(["HD", "DT"]);
+        expect(modAcronymsFromJsonMods({ HD: {}, DT: {} })).toEqual(["DT", "HD"]);
+    });
+
+    test("orders by mod type before acronym", () => {
+        expect(modAcronymsFromJsonMods({ TD: {}, MU: {}, HD: {}, DC: {}, AC: {} })).toEqual([
+            "DC",
+            "AC",
+            "HD",
+            "MU",
+            "TD",
+        ]);
+    });
+
+    test("orders acronyms alphabetically within the same mod type", () => {
+        expect(modAcronymsFromJsonMods({ PF: {}, BL: {}, NC: {} })).toEqual(["BL", "NC", "PF"]);
+    });
+
+    test("orders known mods before unknown acronyms", () => {
+        expect(modAcronymsFromJsonMods({ ZZ: {}, HD: {}, AA: {} })).toEqual(["HD", "AA", "ZZ"]);
     });
 });
 

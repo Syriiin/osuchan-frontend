@@ -113,8 +113,10 @@ const ModsContainer = styled.div`
     justify-content: flex-end;
     align-items: center;
 
-    img {
+    > span {
         width: 30px;
+        height: auto;
+        aspect-ratio: 45 / 32;
         margin-left: -15px;
     }
 `;

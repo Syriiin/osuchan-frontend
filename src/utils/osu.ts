@@ -1,4 +1,5 @@
 import { Gamemode, ModAcronym, BitMods } from "../store/models/common/enums";
+import { getModInfo } from "../store/models/common/mods";
 import type { ModsJson } from "../store/models/profiles/types";
 
 export function gamemodeIdFromName(gamemodeName: string | undefined) {
@@ -42,13 +43,12 @@ const modBitValues: { [name: string]: number } = {
     CN: BitMods.Cinema,
     TP: BitMods.TargetPractice,
     "9K": BitMods.Key9,
-    COOP: BitMods.KeyCoop,
+    "10K": BitMods.KeyCoop,
     "1K": BitMods.Key1,
     "2K": BitMods.Key2,
     "3K": BitMods.Key3,
     SV2: BitMods.ScoreV2,
     MR: BitMods.Mirror,
-    CL: Infinity, // Hacky solution for just CL
 };
 
 export function bitmodsFromJsonMods(mods: ModsJson): number {
@@ -57,7 +57,7 @@ export function bitmodsFromJsonMods(mods: ModsJson): number {
 
 function bitmodsFromModAcronyms(modAcronym: string[]): number {
     return modAcronym
-        .map((modAcronym) => modBitValues[modAcronym])
+        .map((modAcronym) => modBitValues[modAcronym] ?? 0)
         .reduce((acc, mod) => acc | mod, 0);
 }
 
@@ -74,9 +74,18 @@ export function modAcronymsFromJsonMods(mods: ModsJson): string[] {
 
 function sortModAcronyms(modAcronyms: string[]) {
     return modAcronyms.sort((a, b) => {
-        const aValue = modBitValues[a];
-        const bValue = modBitValues[b];
-        return aValue - bValue;
+        const aInfo = getModInfo(a);
+        const bInfo = getModInfo(b);
+        if (aInfo === null || bInfo === null) {
+            if (aInfo === null && bInfo === null) {
+                return a.localeCompare(b);
+            }
+            return aInfo === null ? 1 : -1;
+        }
+        if (aInfo.type !== bInfo.type) {
+            return aInfo.type - bInfo.type;
+        }
+        return a.localeCompare(b);
     });
 }
 
@@ -173,6 +182,9 @@ export function calculateCircleSize(circleSize: number, mods: ModsJson, gamemode
         }
         if (ModAcronym.Key9 in mods) {
             return 9;
+        }
+        if (ModAcronym.Key10 in mods) {
+            return 10;
         }
         return circleSize;
     }

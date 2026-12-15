@@ -16,3 +16,7 @@
     ```shell
     $ npm start
     ```
+
+## Credits
+
+Various assets are sourced from https://github.com/ppy/osu-web including mod and mode icons.
