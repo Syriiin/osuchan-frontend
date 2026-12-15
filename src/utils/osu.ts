@@ -28,7 +28,7 @@ const modBitValues: { [name: string]: number } = {
     HT: BitMods.HalfTime,
     NC: BitMods.Nightcore,
     FL: BitMods.Flashlight,
-    AUTO: BitMods.Auto,
+    AT: BitMods.Auto,
     SO: BitMods.SpunOut,
     AP: BitMods.Autopilot,
     PF: BitMods.Perfect,
@@ -38,7 +38,7 @@ const modBitValues: { [name: string]: number } = {
     "7K": BitMods.Key7,
     "8K": BitMods.Key8,
     FI: BitMods.FadeIn,
-    RN: BitMods.Random,
+    RD: BitMods.Random,
     CN: BitMods.Cinema,
     TP: BitMods.TargetPractice,
     "9K": BitMods.Key9,
@@ -46,8 +46,8 @@ const modBitValues: { [name: string]: number } = {
     "1K": BitMods.Key1,
     "2K": BitMods.Key2,
     "3K": BitMods.Key3,
-    V2: BitMods.ScoreV2,
-    MI: BitMods.Mirror,
+    SV2: BitMods.ScoreV2,
+    MR: BitMods.Mirror,
     CL: Infinity, // Hacky solution for just CL
 };
 

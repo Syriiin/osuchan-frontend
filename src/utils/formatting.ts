@@ -49,8 +49,8 @@ export function formatModName(modAcronym: string) {
             return "Nightcore";
         case ModAcronym.Flashlight:
             return "Flashlight";
-        case ModAcronym.Auto:
-            return "Auto";
+        case ModAcronym.Autoplay:
+            return "Autoplay";
         case ModAcronym.SpunOut:
             return "Spun Out";
         case ModAcronym.Autopilot:
@@ -98,8 +98,8 @@ export function formatModName(modAcronym: string) {
             return "Accuracy Challenge";
         case ModAcronym.Daycore:
             return "Daycore";
-        case ModAcronym.Tracing:
-            return "Tracing";
+        case ModAcronym.Traceable:
+            return "Traceable";
         case ModAcronym.Muted:
             return "Muted";
         case ModAcronym.NoScope:

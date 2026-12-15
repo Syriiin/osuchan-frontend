@@ -15,7 +15,7 @@ const DIFFICULTY_INCREASING_BLANKS = [ModAcronym.Blinds, ModAcronym.AccuracyChal
 
 const DIFFICULTY_DECREASING_BLANKS = [ModAcronym.Daycore];
 
-const FUN_BLANKS = [ModAcronym.Tracing, ModAcronym.Muted, ModAcronym.NoScope];
+const FUN_BLANKS = [ModAcronym.Traceable, ModAcronym.Muted, ModAcronym.NoScope];
 
 const ModIcon = (props: ModIconProps) => {
     const acronym = props.acronym;
