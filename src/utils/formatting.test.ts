@@ -64,6 +64,18 @@ describe("formatModName", () => {
         expect(formatModName("HD")).toBe("Hidden");
         expect(formatModName("HR")).toBe("Hard Rock");
     });
+
+    test("returns formatted names for modern lazer acronyms", () => {
+        expect(formatModName("AT")).toBe("Autoplay");
+        expect(formatModName("RD")).toBe("Random");
+        expect(formatModName("SV2")).toBe("Score V2");
+        expect(formatModName("MR")).toBe("Mirror");
+        expect(formatModName("TC")).toBe("Traceable");
+        expect(formatModName("AL")).toBe("Alternate");
+        expect(formatModName("CO")).toBe("Cover");
+        expect(formatModName("SG")).toBe("Single Tap");
+        expect(formatModName("SW")).toBe("Swap");
+    });
 });
 
 describe("formatScoreResult", () => {
