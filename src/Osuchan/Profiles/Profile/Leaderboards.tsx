@@ -13,7 +13,7 @@ import {
     GlobalLeaderboardRow,
     CommunityLeaderboardRow,
 } from "../../../components";
-import { formatGamemodeNameShort } from "../../../utils/formatting";
+import { leaderboardPath } from "../../../utils/leaderboards";
 import { PaginatedResourceStatus } from "../../../store/status";
 import { hasFlag } from "../../../utils/general";
 import { useStore } from "../../../utils/hooks";
@@ -58,9 +58,10 @@ const Leaderboards = observer(() => {
                 globalMemberships.map((membership, i) => (
                     <UnstyledLink
                         key={i}
-                        to={`/leaderboards/global/${formatGamemodeNameShort(
-                            membership.leaderboard!.gamemode,
-                        )}/${membership.leaderboardId}/members/${membership.osuUserId}`}
+                        to={leaderboardPath(
+                            membership.leaderboard!,
+                            `/members/${membership.osuUserId}`,
+                        )}
                     >
                         <GlobalLeaderboardRow
                             leaderboard={membership.leaderboard!}
@@ -78,9 +79,10 @@ const Leaderboards = observer(() => {
                             {communityMemberships.map((membership, i) => (
                                 <UnstyledLink
                                     key={i}
-                                    to={`/leaderboards/community/${formatGamemodeNameShort(
-                                        membership.leaderboard!.gamemode,
-                                    )}/${membership.leaderboardId}/members/${membership.osuUserId}`}
+                                    to={leaderboardPath(
+                                        membership.leaderboard!,
+                                        `/members/${membership.osuUserId}`,
+                                    )}
                                 >
                                     <CommunityLeaderboardRow
                                         leaderboard={membership.leaderboard!}

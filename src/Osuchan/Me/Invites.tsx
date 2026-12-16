@@ -5,7 +5,7 @@ import { observer } from "mobx-react-lite";
 import { LoadingPage, Surface, SurfaceTitle, Row, UnstyledLink, Button } from "../../components";
 import type { Invite } from "../../store/models/leaderboards/types";
 import { LeaderboardAccessType } from "../../store/models/leaderboards/enums";
-import { formatGamemodeNameShort } from "../../utils/formatting";
+import { leaderboardPath } from "../../utils/leaderboards";
 import { ResourceStatus } from "../../store/status";
 import { useStore } from "../../utils/hooks";
 
@@ -79,13 +79,7 @@ const InviteRow = observer((props: InviteRowProps) => {
                 <LeaderboardSubtitle>{invite.leaderboard!.memberCount} members</LeaderboardSubtitle>
             </LeaderboardTitleContainer>
             <InviteMessage>{invite.message}</InviteMessage>
-            <Button
-                as={UnstyledLink}
-                to={`/leaderboards/community/${formatGamemodeNameShort(
-                    invite.leaderboard!.gamemode,
-                )}/${invite.leaderboardId}`}
-                type="button"
-            >
+            <Button as={UnstyledLink} to={leaderboardPath(invite.leaderboard!)} type="button">
                 View Leaderboard
             </Button>
             <DeclineButton
