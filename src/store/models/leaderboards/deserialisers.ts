@@ -7,6 +7,7 @@ export function leaderboardFromJson(data: any): Leaderboard {
         gamemode: data["gamemode"],
         scoreSet: data["score_set"],
         accessType: data["access_type"],
+        slug: data["slug"],
         name: data["name"],
         description: data["description"],
         iconUrl: data["icon_url"],

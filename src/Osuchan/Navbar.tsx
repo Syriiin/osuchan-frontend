@@ -17,7 +17,7 @@ import {
     UnstyledLink,
 } from "../components";
 import { ResourceStatus } from "../store/status";
-import { formatGamemodeNameShort } from "../utils/formatting";
+import { leaderboardPath } from "../utils/leaderboards";
 import { useAutorun, useStore } from "../utils/hooks";
 import { gamemodeIdFromName } from "../utils/osu";
 
@@ -314,12 +314,7 @@ const Navbar = observer(() => {
                                 }
                             >
                                 {invites.slice(0, 5).map((invite, i) => (
-                                    <Link
-                                        key={i}
-                                        to={`/leaderboards/community/${formatGamemodeNameShort(
-                                            invite.leaderboard!.gamemode,
-                                        )}/${invite.leaderboardId}`}
-                                    >
+                                    <Link key={i} to={leaderboardPath(invite.leaderboard!)}>
                                         <SimpleMenuItem>
                                             <InviteWrapper>
                                                 <InviteLeaderboardImage

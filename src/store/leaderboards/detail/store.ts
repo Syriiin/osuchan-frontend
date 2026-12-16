@@ -18,6 +18,7 @@ export class DetailStore {
     leaderboardType: string | null = null;
     gamemode: Gamemode | null = null;
     leaderboardId: number | null = null;
+    leaderboardIdentifier: string | null = null;
     leaderboard: Leaderboard | null = null;
     userMembership: Membership | null = null;
     membership: Membership | null = null;
@@ -62,14 +63,16 @@ export class DetailStore {
     }
 
     get resourceUrl(): string {
-        return `/api/leaderboards/${this.leaderboardType}/${this.gamemode}/${this.leaderboardId}`;
+        return `/api/leaderboards/${this.leaderboardType}/${this.gamemode}/${
+            this.leaderboardId ?? this.leaderboardIdentifier
+        }`;
     }
 
     reloadLeaderboard = async (_moreScores: boolean = false, background: boolean = false) =>
         this.loadLeaderboard(
             this.leaderboardType!,
             this.gamemode!,
-            this.leaderboardId!,
+            this.leaderboardIdentifier ?? this.leaderboardId!,
             _moreScores,
             background,
         );
@@ -77,7 +80,7 @@ export class DetailStore {
     *loadLeaderboard(
         leaderboardType: string,
         gamemode: Gamemode,
-        leaderboardId: number,
+        leaderboardIdentifier: string | number,
         _moreScores: boolean = false,
         background: boolean = false,
     ): any {
@@ -86,11 +89,13 @@ export class DetailStore {
         }
         this.leaderboardType = leaderboardType;
         this.gamemode = gamemode;
-        this.leaderboardId = leaderboardId;
+        this.leaderboardIdentifier = String(leaderboardIdentifier);
+        this.leaderboardId = null;
 
         try {
             const leaderboardResponse = yield http.get(this.resourceUrl);
             const leaderboard: Leaderboard = leaderboardFromJson(leaderboardResponse.data);
+            this.leaderboardId = leaderboard.id;
 
             const membersResponse = yield http.get(`${this.resourceUrl}/members`);
             const members: Membership[] = membersResponse.data.map((data: any) =>

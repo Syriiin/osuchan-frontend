@@ -20,12 +20,8 @@ import type { EventStats } from "../../../store/models/events/types";
 import { ShortTimeAgo } from "../../../components/layout/TimeAgo";
 import { ResourceStatus } from "../../../store/status";
 import { useStore } from "../../../utils/hooks";
-import {
-    formatGamemodeName,
-    formatGamemodeNameShort,
-    gamemodeIcon,
-    formatPlayTime,
-} from "../../../utils/formatting";
+import { formatGamemodeName, gamemodeIcon, formatPlayTime } from "../../../utils/formatting";
+import { leaderboardPath } from "../../../utils/leaderboards";
 import { setCssCustomProperties, clearCssCustomProperties } from "../../../utils/general";
 import AddAttendeeModal from "./AddAttendeeModal";
 import ChallengesSection from "./ChallengesSection";
@@ -536,11 +532,7 @@ const EventHome = observer(() => {
                                     .sort((a, b) => a.id - b.id)
                                     .map((lb) => (
                                         <LeaderboardCard key={lb.id}>
-                                            <UnstyledLink
-                                                to={`/leaderboards/community/${formatGamemodeNameShort(
-                                                    lb.leaderboard.gamemode,
-                                                )}/${lb.leaderboard.id}`}
-                                            >
+                                            <UnstyledLink to={leaderboardPath(lb.leaderboard)}>
                                                 <LeaderboardCardIconWrapper>
                                                     <LeaderboardCardIcon
                                                         src={

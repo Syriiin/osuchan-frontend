@@ -381,7 +381,7 @@ const LeaderboardHome = observer(() => {
     const params = useParams<RouteParams>();
     const leaderboardType = params.leaderboardType!;
     const gamemode = gamemodeIdFromName(params.gamemode);
-    const leaderboardId = parseInt(params.leaderboardId!);
+    const leaderboardId = params.leaderboardId!;
     const invitesMatch = useMatch(
         "/leaderboards/:leaderboardType/:gamemode/:leaderboardId/invites",
     );
@@ -416,7 +416,7 @@ const LeaderboardHome = observer(() => {
     }, [coloursToApply]);
 
     useAutorun(() => {
-        if (meStore.user?.osuUserId) {
+        if (meStore.user?.osuUserId && detailStore.leaderboardId !== null) {
             detailStore.loadUserMembership(meStore.user?.osuUserId);
         }
     });

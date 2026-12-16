@@ -21,7 +21,7 @@ import { Gamemode } from "../../store/models/common/enums";
 import type { ScoreFilter } from "../../store/models/profiles/types";
 import { ScoreSet } from "../../store/models/profiles/enums";
 import { useStore } from "../../utils/hooks";
-import { formatGamemodeNameShort } from "../../utils/formatting";
+import { leaderboardPath } from "../../utils/leaderboards";
 
 const LeaderboardIcon = styled.img`
     max-width: 128px;
@@ -70,9 +70,7 @@ const CreateLeaderboardModal = observer((props: CreateLeaderboardModalProps) => 
         );
 
         if (leaderboard !== null) {
-            void navigate(
-                `/leaderboards/community/${formatGamemodeNameShort(gamemode)}/${leaderboard.id}`,
-            );
+            void navigate(leaderboardPath(leaderboard));
         }
     };
 
